@@ -5,7 +5,9 @@ from src.nodes.rag_chatbot_node import RAGMFChatbotNode
 from src.tools.get_tools import get_tools, create_tool_node
 #from src.langgraphagenticai.nodes.ai_news_node import AINewsNode
 from langgraph.prebuilt import tools_condition, ToolNode
+from langgraph.checkpoint.memory import InMemorySaver
 
+checkpointer = InMemorySaver()
 
 class GraphBuilder:
     def __init__(self, model):
@@ -41,6 +43,6 @@ class GraphBuilder:
         
         if usecase== "RAG MF Chatbot":
             self.basic_chatbot_build_graph()
-            compiled_graph = self.graph_builder.compile()
+            compiled_graph = self.graph_builder.compile(checkpointer=checkpointer)
             
         return compiled_graph

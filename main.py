@@ -3,6 +3,7 @@ from src.ui.streamlitui.loadui import LoadStreamLitUI
 from src.LLMs.groqllm import GroqLLM
 from src.graph.graphbuilder import GraphBuilder
 from src.ui.streamlitui.display_result import DisplayResultStreamlit
+import uuid
 import traceback
 
 def load_langgraph_agenticai_app():
@@ -16,6 +17,11 @@ def load_langgraph_agenticai_app():
 
     ui = LoadStreamLitUI()
     user_input = ui.load_streamlit_ui()
+
+    if "thread_id" not in st.session_state:
+        st.session_state.thread_id = str(uuid.uuid4())
+        print(f"Thread ID: {st.session_state.thread_id}")
+    config = {"configurable": {"thread_id": st.session_state.thread_id}}
 
     if not user_input:
         st.error("Error: Failed to load User Input from the UI.")
@@ -46,7 +52,7 @@ def load_langgraph_agenticai_app():
             try:
                 graph = graph_builder.setup_graph(usecase)
                 
-                DisplayResultStreamlit(usecase,graph,user_message).display_result_on_ui()
+                DisplayResultStreamlit(usecase,graph,user_message,config).display_result_on_ui()
                 
             except Exception as e:
                 st.error(f"Error: Graph set up failed. Hi {e}")
