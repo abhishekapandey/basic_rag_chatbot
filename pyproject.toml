@@ -1,0 +1,26 @@
+[project]
+name = "mfapiragbot"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "docx2txt>=0.9",
+    "langchain>=1.3.14",
+    "langchain-chroma>=1.1.0",
+    "langchain-community>=0.4.2",
+    "langchain-core>=1.5.3",
+    "langchain-groq>=1.1.3",
+    "langchain-huggingface>=1.2.2",
+    "langchain-text-splitters>=1.1.2",
+    "langgraph>=1.2.10",
+    "langgraph-cli[inmem]>=0.4.31",
+    "pypdf>=6.14.2",
+    "sentence-transformers>=5.6.1",
+    "streamlit>=1.61.0",
+    "tavily>=1.1.0",
+    "tavily-python>=0.7.27",
+    "torchvision>=0.28.0",
+    "uvicorn>=0.52.1",
+    "watchdog>=6.0.0",
+]
