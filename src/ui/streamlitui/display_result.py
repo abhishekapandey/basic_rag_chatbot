@@ -13,16 +13,18 @@ class DisplayResultStreamlit:
         graph = self.graph
         user_message = self.user_message
         if usecase =="RAG MF Chatbot":
-            response = graph.invoke({"messages": [("user", user_message)]})
-            print(f"Response: {response}")
-            for value in response:
-                
-                
-                print(value)
-                with st.chat_message("user"):
-                    st.write(user_message)
-                with st.chat_message("assistant"):
-                    st.write(response["messages"][-1].content)
+            if user_message:
+                response = graph.invoke({"messages": [("user", user_message)]})
+                answer = response["messages"][-1].content
+                print(f"Response: {answer}")
+                st.session_state.history.append({"user": user_message, "assistant": answer})
+                print(f"History: {st.session_state.history}")
+                for value in st.session_state.history:
+                    print(f"Question: {value['user']}, Answer: {value['assistant']}")
+                    with st.chat_message("user"):
+                        st.write(value['user'])
+                    with st.chat_message("assistant"):
+                        st.write(value['assistant'])
 
 
 
